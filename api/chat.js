@@ -18,7 +18,7 @@ const MAX_OUTPUT_TOKENS = 1024;
 
 const WELCOME = "Bienvenido al Agente Sintético de VA STUDIO. ¿En qué puedo asistirte hoy?";
 
-const APP_JS = `(function () {
+const APP_JS = String.raw`(function () {
   var chat = document.getElementById('chat');
   var form = document.getElementById('chat-form');
   var input = document.getElementById('user-input');
@@ -600,7 +600,14 @@ module.exports = async (req, res) => {
   }
 
   // Formulario (multipart/form-data o urlencoded): respuesta sin JS.
-  const fields = parseFormBody(rawBody, contentType);
+  // Vercel puede haber parseado ya el cuerpo a un objeto: en ese caso se
+  // usa directamente; si no, se parsea el cuerpo crudo.
+  let fields;
+  if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+    fields = req.body;
+  } else {
+    fields = parseFormBody(rawBody, contentType);
+  }
   const message = String(fields.message || '').trim();
   let history = [];
   try { history = sanitizeHistory(JSON.parse(String(fields.history || '[]'))); } catch (e) { history = []; }
