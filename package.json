@@ -1,0 +1,1 @@
+{"description":"VA STUDIO — Synthetic Intelligence chat (chat.vastudio.si). Migración del Cloudflare Worker va-chat a Vercel.","engines":{"node":">=18"},"name":"va-chat","private":true,"version":"1.0.0"}
